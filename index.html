@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NERV // SYSTEM INTERFACE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Overlays for cinematic effect -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="particles" id="particles"></div>
+    
+    <audio id="bg-audio" src="cruel_angels_thesis.mp3" loop></audio>
+
+    <!-- Initial Load Screen -->
+    <div id="boot-screen">
+        <div class="boot-text" id="boot-text">INITIALIZING MAGI SYSTEM...</div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="app-container">
+
+        <!-- LILITH BG LAYER (Behind everything) -->
+        <div class="lilith-bg-layer" id="lilith-bg-layer">
+            <img src="lilith.jpg" alt="Lilith" class="lilith-bg-img">
+            <div class="lilith-vignette"></div>
+        </div>
+
+        <div class="hero-ui-group" id="hero-ui-group">
+        
+        <!-- 3. TOP NAVBAR -->
+        <nav class="top-navbar">
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link">HOME</a></li>
+                <li><a href="#" class="nav-link">SYSTEMS</a></li>
+                <li><a href="#" class="nav-link">ARCHIVES</a></li>
+                <li><a href="#" class="nav-link">PERSONNEL</a></li>
+                <li><a href="#" class="nav-link">CONTACT</a></li>
+            </ul>
+            <div class="audio-ui" id="audio-ui">
+                <span class="track-title">A Cruel Angel's Thesis</span>
+                <div class="waveform" id="waveform">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 2. LEFT PANEL (VERTICAL UI) -->
+        <aside class="left-panel">
+            <div class="panel-section-label">EVA-01</div>
+            <div class="pilot-block">
+                <div class="label">PILOT</div>
+                <div class="value">IKARI SHINJI</div>
+            </div>
+            <div class="vertical-nav">
+                <span class="v-num active">01</span>
+                <span class="v-num">02</span>
+                <span class="v-num">03</span>
+            </div>
+            <div class="micro-lines">
+                <div class="hline"></div>
+                <div class="hline short"></div>
+            </div>
+        </aside>
+
+        <!-- 4. RIGHT PANEL (STATUS UI) -->
+        <aside class="right-panel">
+            <div class="sync-block">
+                <div class="label">SYNC STATUS</div>
+                <div class="value glow-purple">400.00%</div>
+            </div>
+            <button class="action-btn">LINK STABLE</button>
+            <div class="magi-indicator">
+                <div class="dot pulse-dot"></div>
+                <span>MAGI CONNECTED</span>
+            </div>
+            <div class="ui-bars">
+                <div class="ui-bar"><div class="fill" style="width: 85%;"></div></div>
+                <div class="ui-bar"><div class="fill" style="width: 60%;"></div></div>
+                <div class="ui-bar"><div class="fill" style="width: 95%;"></div></div>
+            </div>
+        </aside>
+
+        <!-- 1. HERO SECTION -->
+        <main class="hero-section">
+            <div class="split-face-container">
+                <div class="split-half half-left">
+                    <img src="shinji.png" alt="Shinji Ikari" class="face-img img-left">
+                    <div class="dark-overlay"></div>
+                </div>
+                <div class="split-half half-right">
+                    <img src="eva 01.png" alt="EVA-01" class="face-img img-right">
+                    <div class="dark-overlay"></div>
+                </div>
+                <div class="center-divider"></div>
+            </div>
+
+            <div class="hero-text-container">
+                <h1 class="hero-title">HUMAN <span class="slash">//</span> MACHINE</h1>
+                <div class="hero-subtext">人間 // 機械</div>
+            </div>
+        </main>
+
+        <!-- 5. BOTTOM SECTION -->
+        <footer class="bottom-panel">
+            <div class="grid-card">
+                <div class="card-label">LOCATION</div>
+                <div class="card-value">TOKYO-3</div>
+                <div class="card-visual city-visual"></div>
+            </div>
+            <div class="grid-card">
+                <div class="card-label">CURRENT OBJECTIVE</div>
+                <div class="card-value text-glow-red">DEFEND CENTRAL DOGMA</div>
+                <div class="micro-text">PRIORITY: ALPHA</div>
+            </div>
+            <div class="grid-card center-logo-card">
+                <img src="nerv3.png" alt="NERV Logo" class="nerv-logo">
+            </div>
+            <div class="grid-card">
+                <div class="card-label">LIVE FEED</div>
+                <div class="feed-container">
+                    <div class="feed-line"></div>
+                </div>
+            </div>
+            <div class="grid-card log-card">
+                <div class="card-label">SYSTEM LOG</div>
+                <div class="countdown" id="countdown">T-MINUS 05:00:00</div>
+            </div>
+        </footer>
+        </div> <!-- End hero-ui-group -->
+
+        <!-- LILITH UI GROUP (Matches Hero UI layout exactly) -->
+        <div class="lilith-ui-group" id="lilith-ui-group" style="opacity: 0; pointer-events: none;">
+            
+            <nav class="top-navbar">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link text-red">HOME</a></li>
+                    <li><a href="#" class="nav-link text-red">SYSTEMS</a></li>
+                    <li><a href="#" class="nav-link text-red">ARCHIVES</a></li>
+                    <li><a href="#" class="nav-link text-red active" style="color:var(--neon-red)">LILITH</a></li>
+                    <li><a href="#" class="nav-link text-red">CONTACT</a></li>
+                </ul>
+                <div class="audio-ui lilith-audio" id="lilith-audio-ui">
+                    <span class="track-title text-red">A Cruel Angel's Thesis</span>
+                    <div class="waveform" id="lilith-waveform">
+                        <div class="bar bg-red"></div><div class="bar bg-red"></div><div class="bar bg-red"></div><div class="bar bg-red"></div><div class="bar bg-red"></div>
+                    </div>
+                </div>
+            </nav>
+
+            <aside class="left-panel">
+                <div class="panel-section-label text-red">LILITH</div>
+                <div class="pilot-block">
+                    <div class="label text-red">CLASSIFIED FILE</div>
+                    <div class="value">LILITH.DAT</div>
+                </div>
+                <div class="vertical-nav">
+                    <span class="v-num">01</span>
+                    <span class="v-num active text-red">02</span>
+                    <span class="v-num">03</span>
+                </div>
+                <div class="micro-lines">
+                    <div class="hline bg-red"></div>
+                    <div class="hline short bg-red"></div>
+                </div>
+            </aside>
+
+            <aside class="right-panel">
+                <div class="sync-block">
+                    <div class="label text-red">STATUS</div>
+                    <div class="value jp-text text-red" style="font-size: 24px;">封印</div>
+                </div>
+                <button class="action-btn red-btn">ACCESS FILE <span class="plus">+</span></button>
+                <div class="magi-indicator">
+                    <div class="dot pulse-dot bg-red shadow-red"></div>
+                    <span class="text-red">CONTAINMENT **;***</span>
+                </div>
+                <div class="ui-bars">
+                    <div class="ui-bar"><div class="fill bg-red" style="width: 100%;"></div></div>
+                    <div class="ui-bar"><div class="fill bg-red" style="width: 100%;"></div></div>
+                    <div class="ui-bar"><div class="fill bg-red" style="width: 100%;"></div></div>
+                </div>
+            </aside>
+
+            <main class="hero-section center-content-wrapper">
+                <div class="hero-text-container lilith-text-container">
+                    <div class="jp-title" style="font-family: 'Shippori Mincho', serif; font-size: 1.5rem; color: var(--text-dim); letter-spacing: 10px; margin-bottom: 5px;">リリス</div>
+                    <h1 class="hero-title text-red" style="font-size: 6vw; text-shadow: 0 0 20px rgba(255, 60, 60, 0.4); margin-bottom: 10px;">LILITH</h1>
+                    <div class="subtitle" style="font-size: 14px; font-weight: 600; letter-spacing: 4px; margin-bottom: 5px;">THE FIRST ANCESTOR</div>
+                    <div class="jp-subtitle text-red" style="font-family: 'Shippori Mincho', serif; font-size: 14px; letter-spacing: 4px; margin-bottom: 30px;">最初の使徒</div>
+                    <div class="desc-container" style="position: relative; padding-left: 20px; display: inline-block; text-align: left;">
+                        <div class="red-line" style="position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--neon-red); box-shadow: 0 0 8px var(--neon-red);"></div>
+                        <p class="lilith-desc" style="font-size: 12px; color: var(--text-dim); line-height: 1.8; letter-spacing: 1px;">
+                            From the darkness of nothingness,<br>
+                            she came into being.<br>
+                            The beginning of all things.
+                        </p>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="bottom-panel">
+                <div class="grid-card">
+                    <div class="card-label text-red">LOCATION</div>
+                    <div class="card-value">TERMINAL DOGMA</div>
+                    <div class="card-visual city-visual bg-red"></div>
+                </div>
+                <div class="grid-card">
+                    <div class="card-label text-red">CURRENT OBJECTIVE</div>
+                    <div class="card-value text-red" style="text-shadow: 0 0 10px rgba(255, 60, 60, 0.6);">MAINTAIN CONTAINMENT</div>
+                    <div class="micro-text text-red">PRIORITY: OMEGA</div>
+                </div>
+                <div class="grid-card center-logo-card">
+                    <img src="nerv3.png" alt="NERV Logo" class="nerv-logo red-logo">
+                </div>
+                <div class="grid-card">
+                    <div class="card-label text-red">LIVE FEED</div>
+                    <div class="feed-container" style="border-color: rgba(255, 60, 60, 0.2);">
+                        <div class="feed-line bg-red"></div>
+                    </div>
+                </div>
+                <div class="grid-card log-card">
+                    <div class="card-label text-red">SYSTEM LOG</div>
+                    <div class="countdown text-red" id="countdown-lilith">T-MINUS 00:00:00</div>
+                </div>
+            </footer>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
